@@ -1,0 +1,131 @@
+{
+  "Description": "Update shop page to use wishlist context for the heart button",
+  "Instruction": "Import useWishlist, extract toggleWishlist and isInWishlist. Update the heart button onClick and classNames to use the context state instead of manual DOM manipulation.",
+  "ReplacementChunks": [
+    {
+      "AllowMultiple": false,
+      "EndLine": 7,
+      "ReplacementContent": "import { useState, useEffect, useCallback } from \"react\"\nimport { useCart } from \"@/context/cart-context\"\nimport { useWishlist } from \"@/context/wishlist-context\"",
+      "StartLine": 5,
+      "TargetContent": "import { useState, useEffect, useCallback } from \"react\"\nimport { useCart } from \"@/context/cart-context\""
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 16,
+      "ReplacementContent": "export default function ShopPage() {\n  const { addToCart } = useCart()\n  const { toggleWishlist, isInWishlist } = useWishlist()\n  \n  const [products, setProducts] = useState<any[]>([])",
+      "StartLine": 15,
+      "TargetContent": "export default function ShopPage() {\n  const { addToCart } = useCart()\n  \n  const [products, setProducts] = useState<any[]>([])"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 280,
+      "ReplacementContent": "                      <button\n                        onClick={(e) => { \n                          e.preventDefault(); \n                          toggleWishlist({ \n                            id: product.id, \n                            name: product.name, \n                            price: product.price, \n                            image: product.images?.[0] || '', \n                            old_price: product.old_price, \n                            category: product.category?.name \n                          }); \n                        }}\n                        className={`absolute top-3 left-3 z-10 w-9 h-9 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center transition-colors shadow-sm ${isInWishlist(product.id) ? 'text-red-500' : 'text-muted-foreground hover:text-red-500'}`}\n                      >\n                        <Heart className={`w-4 h-4 ${isInWishlist(product.id) ? 'fill-current' : ''}`} />\n                      </button>",
+      "StartLine": 274,
+      "TargetContent": "                      <button\n                        onClick={(e) => { e.preventDefault(); const btn = e.currentTarget; btn.classList.toggle('text-red-500'); btn.classList.toggle('text-muted-foreground'); const icon = btn.querySelector('svg'); if (icon) icon.classList.toggle('fill-current'); }}\n                        className=\"absolute top-3 left-3 z-10 w-9 h-9 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center text-muted-foreground hover:text-red-500 transition-colors shadow-sm\"\n                      >\n                        <Heart className=\"w-4 h-4\" />\n                      </button>"
+    }
+  ],
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\app\\shop\\page.tsx",
+  "toolAction": "Updating shop page heart button",
+  "toolSummary": "Update shop heart button"
+}
+{
+  "AllowMultiple": false,
+  "Description": "Add Shop translations to en.json",
+  "EndLine": 64,
+  "Instruction": "Add Shop translations",
+  "ReplacementContent": "  \"Shop\": {\n    \"title\": \"Shop\",\n    \"subtitle\": \"Browse all our available products ({count} products)\",\n    \"categories\": \"Categories\",\n    \"allCategories\": \"All Categories\",\n    \"searchPlaceholder\": \"Search for a product...\",\n    \"filter\": \"Filter\",\n    \"clearFilter\": \"Clear Filter\",\n    \"noProducts\": \"No products match your search.\",\n    \"previous\": \"Previous\",\n    \"next\": \"Next\"\n  },\n  \"Common\": {\n    \"loading\": \"Loading...\",\n    \"error\": \"An error occurred\",\n    \"success\": \"Success\",\n    \"cancel\": \"Cancel\",\n    \"save\": \"Save\"\n  }\n}",
+  "StartLine": 56,
+  "TargetContent": "  \"Common\": {\n    \"loading\": \"Loading...\",\n    \"error\": \"An error occurred\",\n    \"success\": \"Success\",\n    \"cancel\": \"Cancel\",\n    \"save\": \"Save\"\n  }\n}",
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\messages\\en.json",
+  "toolAction": "Update en.json",
+  "toolSummary": "Update en.json"
+}
+{
+  "Description": "Translate ShopPage",
+  "Instruction": "Use translations and english fields for products in ShopPage",
+  "ReplacementChunks": [
+    {
+      "AllowMultiple": false,
+      "EndLine": 48,
+      "ReplacementContent": "  const ITEMS_PER_PAGE = 9\n  const { addToCart } = useCart()\n  const { toggleWishlist, isInWishlist } = useWishlist()\n  \n  const t = useTranslations(\"Shop\")\n  const tProd = useTranslations(\"Products\")\n  const locale = useLocale()\n\n  // Fetch Categories",
+      "StartLine": 45,
+      "TargetContent": "  const ITEMS_PER_PAGE = 9\n  const { addToCart } = useCart()\n  const { toggleWishlist, isInWishlist } = useWishlist()\n\n  // Fetch Categories"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 141,
+      "ReplacementContent": "  return (\n    <div className=\"min-h-screen bg-secondary/30 pt-10 pb-20\">\n      <div className=\"container mx-auto px-4 sm:px-6 lg:px-8\">\n        {/* Header */}\n        <div className=\"mb-8\">\n          <h1 className=\"text-3xl md:text-4xl font-black text-foreground mb-4\">{t(\"title\")}</h1>\n          <p className=\"text-muted-foreground text-lg\">\n            {t(\"subtitle\", { count: totalCount })}\n          </p>\n        </div>",
+      "StartLine": 132,
+      "TargetContent": "  return (\n    <div className=\"min-h-screen bg-secondary/30 pt-10 pb-20\">\n      <div className=\"container mx-auto px-4 sm:px-6 lg:px-8\">\n        {/* Header */}\n        <div className=\"mb-8\">\n          <h1 className=\"text-3xl md:text-4xl font-black text-foreground mb-4\">المتجر</h1>\n          <p className=\"text-muted-foreground text-lg\">\n            تصفح جميع المنتجات المتاحة لدينا ({totalCount} منتج)\n          </p>\n        </div>"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 173,
+      "ReplacementContent": "              <div className=\"mb-8\">\n                <h3 className=\"font-bold text-lg mb-4 text-foreground\">{t(\"categories\")}</h3>\n                <div className=\"space-y-2\">\n                  <label className=\"flex items-center gap-3 cursor-pointer group\">\n                    <input\n                      type=\"checkbox\"\n                      className=\"rounded border-input text-primary focus:ring-primary h-5 w-5\"\n                      checked={selectedCategories.length === 0}\n                      onChange={() => setSelectedCategories([])}\n                    />\n                    <span className=\"text-muted-foreground group-hover:text-foreground transition-colors font-medium text-lg\">\n                      {t(\"allCategories\")}\n                    </span>\n                  </label>\n                  {categories.map((cat) => (\n                    <label key={cat.id} className=\"flex items-center gap-3 cursor-pointer group\">\n                      <input\n                        type=\"checkbox\"\n                        className=\"rounded border-input text-primary focus:ring-primary h-5 w-5\"\n                        checked={selectedCategories.includes(cat.id)}\n                        onChange={(e) => {\n                          if (e.target.checked) {\n                            setSelectedCategories([...selectedCategories, cat.id])\n                          } else {\n                            setSelectedCategories(selectedCategories.filter(id => id !== cat.id))\n                          }\n                        }}\n                      />\n                      <span className=\"text-muted-foreground group-hover:text-foreground transition-colors font-medium text-lg\">\n                        {locale === 'en' && (cat as any).name_en ? (cat as any).name_en : cat.name}\n                      </span>\n                    </label>\n                  ))}\n                </div>\n              </div>",
+      "StartLine": 143,
+      "TargetContent": "              <div className=\"mb-8\">\n                <h3 className=\"font-bold text-lg mb-4 text-foreground\">الأقسام</h3>\n                <div className=\"space-y-2\">\n                  <label className=\"flex items-center gap-3 cursor-pointer group\">\n                    <input\n                      type=\"checkbox\"\n                      className=\"rounded border-input text-primary focus:ring-primary h-5 w-5\"\n                      checked={selectedCategories.length === 0}\n                      onChange={() => setSelectedCategories([])}\n                    />\n                    <span className=\"text-muted-foreground group-hover:text-foreground transition-colors font-medium text-lg\">\n                      جميع الأقسام\n                    </span>\n                  </label>\n                  {categories.map((cat) => (\n                    <label key={cat.id} className=\"flex items-center gap-3 cursor-pointer group\">\n                      <input\n                        type=\"checkbox\"\n                        className=\"rounded border-input text-primary focus:ring-primary h-5 w-5\"\n                        checked={selectedCategories.includes(cat.id)}\n                        onChange={(e) => {\n                          if (e.target.checked) {\n                            setSelectedCategories([...selectedCategories, cat.id])\n                          } else {\n                            setSelectedCategories(selectedCategories.filter(id => id !== cat.id))\n                          }\n                        }}\n                      />\n                      <span className=\"text-muted-foreground group-hover:text-foreground transition-colors font-medium text-lg\">\n                        {cat.name}\n                      </span>\n                    </label>\n                  ))}\n                </div>\n              </div>"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 242,
+      "ReplacementContent": "              <div className=\"relative\">\n                <Search className=\"absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground\" />\n                <input\n                  type=\"text\"\n                  placeholder={t(\"searchPlaceholder\")}\n                  value={searchQuery}\n                  onChange={(e) => setSearchQuery(e.target.value)}\n                  className=\"w-full h-14 pl-4 pr-12 rounded-xl border border-input bg-background/50 focus:bg-background focus:ring-2 focus:ring-primary outline-none transition-all text-lg shadow-sm\"\n                />\n              </div>",
+      "StartLine": 233,
+      "TargetContent": "              <div className=\"relative\">\n                <Search className=\"absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground\" />\n                <input\n                  type=\"text\"\n                  placeholder=\"ابحث عن منتج...\"\n                  value={searchQuery}\n                  onChange={(e) => setSearchQuery(e.target.value)}\n                  className=\"w-full h-14 pl-4 pr-12 rounded-xl border border-input bg-background/50 focus:bg-background focus:ring-2 focus:ring-primary outline-none transition-all text-lg shadow-sm\"\n                />\n              </div>"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 252,
+      "ReplacementContent": "                <button\n                  onClick={() => setIsMobileFiltersOpen(true)}\n                  className=\"lg:hidden h-14 px-4 flex items-center justify-center gap-2 rounded-xl border border-input bg-background text-foreground font-bold shadow-sm\"\n                >\n                  <Filter className=\"w-5 h-5\" />\n                  {t(\"filter\")}\n                </button>",
+      "StartLine": 245,
+      "TargetContent": "                <button\n                  onClick={() => setIsMobileFiltersOpen(true)}\n                  className=\"lg:hidden h-14 px-4 flex items-center justify-center gap-2 rounded-xl border border-input bg-background text-foreground font-bold shadow-sm\"\n                >\n                  <Filter className=\"w-5 h-5\" />\n                  تصفية\n                </button>"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 302,
+      "ReplacementContent": "                        </button>\n                      </div>\n\n                      <div className=\"p-4 flex flex-col flex-grow\">\n                        <div className=\"text-xs font-bold text-primary mb-2\">\n                          {locale === 'en' && (product.category as any)?.name_en ? (product.category as any)?.name_en : product.category?.name}\n                        </div>\n                        \n                        <Link href={`/product/${product.id}`} className=\"block group-hover:text-primary transition-colors\">\n                          <h3 className=\"font-bold text-lg mb-2 line-clamp-2 text-foreground\">\n                            {locale === 'en' && (product as any).name_en ? (product as any).name_en : product.name}\n                          </h3>\n                        </Link>\n                        \n                        <div className=\"mt-auto pt-4 flex items-center justify-between\">\n                          <div className=\"flex flex-col\">\n                            <span className=\"text-2xl font-black text-foreground\">\n                              {product.price} <span className=\"text-sm text-muted-foreground\">{tProd(\"currency\")}</span>\n                            </span>\n                            {product.old_price && (\n                              <span className=\"text-sm text-muted-foreground line-through\">\n                                {product.old_price} {tProd(\"currency\")}\n                              </span>\n                            )}\n                          </div>\n                          <button \n                            onClick={(e) => {\n                              e.preventDefault()\n                              addToCart({\n                                id: product.id,\n                                name: locale === 'en' && (product as any).name_en ? (product as any).name_en : product.name,\n                                price: product.price,\n                                image: product.images?.[0] || ''\n                              }, 1)\n                            }}\n                            disabled={product.stock <= 0}\n                            className=\"w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50 disabled:cursor-not-allowed\"\n                            title={product.stock > 0 ? tProd(\"addToCart\") : tProd(\"outOfStock\")}\n                          >\n                            <ShoppingCart className=\"w-5 h-5\" />\n                          </button>\n                        </div>\n                      </div>\n                    </motion.div>",
+      "StartLine": 265,
+      "TargetContent": "                        </button>\n                      </div>\n\n                      <div className=\"p-4 flex flex-col flex-grow\">\n                        <div className=\"text-xs font-bold text-primary mb-2\">{product.category?.name}</div>\n                        \n                        <Link href={`/product/${product.id}`} className=\"block group-hover:text-primary transition-colors\">\n                          <h3 className=\"font-bold text-lg mb-2 line-clamp-2 text-foreground\">{product.name}</h3>\n                        </Link>\n                        \n                        <div className=\"mt-auto pt-4 flex items-center justify-between\">\n                          <div className=\"flex flex-col\">\n                            <span className=\"text-2xl font-black text-foreground\">\n                              {product.price} <span className=\"text-sm text-muted-foreground\">ج.م</span>\n                            </span>\n                            {product.old_price && (\n                              <span className=\"text-sm text-muted-foreground line-through\">\n                                {product.old_price} ج.م\n                              </span>\n                            )}\n                          </div>\n                          <button \n                            onClick={(e) => {\n                              e.preventDefault()\n                              addToCart({\n                                id: product.id,\n                                name: product.name,\n                                price: product.price,\n                                image: product.images?.[0] || ''\n                              }, 1)\n                            }}\n                            disabled={product.stock <= 0}\n                            className=\"w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50 disabled:cursor-not-allowed\"\n                            title={product.stock > 0 ? \"أضف للسلة\" : \"نفذت الكمية\"}\n                          >\n                            <ShoppingCart className=\"w-5 h-5\" />\n                          </button>\n                        </div>\n                      </div>\n                    </motion.div>"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 320,
+      "ReplacementContent": "                  <div className=\"col-span-full py-20 flex flex-col items-center justify-center text-center\">\n                    <div className=\"w-24 h-24 bg-accent rounded-full flex items-center justify-center mb-6\">\n                      <Search className=\"w-10 h-10 text-muted-foreground\" />\n                    </div>\n                    <h3 className=\"text-xl font-bold text-foreground mb-2\">{t(\"noProducts\")}</h3>\n                    <button\n                      onClick={() => {\n                        setSearchQuery(\"\")\n                        setSelectedCategories([])\n                      }}\n                      className=\"text-primary hover:underline font-bold\"\n                    >\n                      {t(\"clearFilter\")}\n                    </button>\n                  </div>",
+      "StartLine": 305,
+      "TargetContent": "                  <div className=\"col-span-full py-20 flex flex-col items-center justify-center text-center\">\n                    <div className=\"w-24 h-24 bg-accent rounded-full flex items-center justify-center mb-6\">\n                      <Search className=\"w-10 h-10 text-muted-foreground\" />\n                    </div>\n                    <h3 className=\"text-xl font-bold text-foreground mb-2\">لا توجد منتجات تطابق بحثك.</h3>\n                    <button\n                      onClick={() => {\n                        setSearchQuery(\"\")\n                        setSelectedCategories([])\n                      }}\n                      className=\"text-primary hover:underline font-bold\"\n                    >\n                      مسح التصفية\n                    </button>\n                  </div>"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 333,
+      "ReplacementContent": "                  <button\n                    onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}\n                    disabled={currentPage === 1}\n                    className=\"px-4 h-12 rounded-xl border border-input bg-background font-bold text-foreground hover:bg-accent disabled:opacity-50 transition-colors\"\n                  >\n                    {t(\"previous\")}\n                  </button>\n                  <span className=\"font-bold text-muted-foreground\">\n                    {currentPage} / {totalPages}\n                  </span>\n                  <button\n                    onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}\n                    disabled={currentPage === totalPages}\n                    className=\"px-4 h-12 rounded-xl border border-input bg-background font-bold text-foreground hover:bg-accent disabled:opacity-50 transition-colors\"\n                  >\n                    {t(\"next\")}\n                  </button>",
+      "StartLine": 317,
+      "TargetContent": "                  <button\n                    onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}\n                    disabled={currentPage === 1}\n                    className=\"px-4 h-12 rounded-xl border border-input bg-background font-bold text-foreground hover:bg-accent disabled:opacity-50 transition-colors\"\n                  >\n                    السابق\n                  </button>\n                  <span className=\"font-bold text-muted-foreground\">\n                    {currentPage} / {totalPages}\n                  </span>\n                  <button\n                    onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}\n                    disabled={currentPage === totalPages}\n                    className=\"px-4 h-12 rounded-xl border border-input bg-background font-bold text-foreground hover:bg-accent disabled:opacity-50 transition-colors\"\n                  >\n                    التالي\n                  </button>"
+    }
+  ],
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\app\\[locale]\\shop\\page.tsx",
+  "toolAction": "Translate ShopPage",
+  "toolSummary": "Translate ShopPage"
+}
+{
+  "AllowMultiple": false,
+  "Description": "Import useTranslations in ShopPage",
+  "EndLine": 9,
+  "Instruction": "Add imports for next-intl",
+  "ReplacementContent": "import { useWishlist } from \"@/context/wishlist-context\"\nimport { useTranslations, useLocale } from \"next-intl\"",
+  "StartLine": 8,
+  "TargetContent": "import { useWishlist } from \"@/context/wishlist-context\"",
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\app\\[locale]\\shop\\page.tsx",
+  "toolAction": "Importing useTranslations",
+  "toolSummary": "Update imports"
+}
+{
+  "AllowMultiple": false,
+  "Description": "Translate Header mobile menu",
+  "EndLine": 208,
+  "Instruction": "Use translations for mobile menu buttons",
+  "ReplacementContent": "                      <User className=\"h-5 w-5\" />\n                      {t(\"dashboard\")}\n                    </Link>\n                    <button\n                      onClick={() => {\n                        handleLogout()\n                        setIsMobileMenuOpen(false)\n                      }}\n                      className=\"flex items-center gap-3 text-lg font-bold text-destructive p-3 rounded-md hover:bg-destructive/10 transition-colors text-right w-full\"\n                    >\n                      {t(\"logout\")}\n                    </button>\n                  </>\n                ) : (\n                  <Link\n                    href=\"/login\"\n                    onClick={() => setIsMobileMenuOpen(false)}\n                    className=\"flex items-center gap-3 text-lg font-bold text-muted-foreground hover:text-primary p-3 rounded-md hover:bg-accent transition-colors\"\n                  >\n                    <User className=\"h-5 w-5\" />\n                    {t(\"login\")}\n                  </Link>",
+  "StartLine": 185,
+  "TargetContent": "                      <User className=\"h-5 w-5\" />\n                      لوحة التحكم\n                    </Link>\n                    <button\n                      onClick={() => {\n                        handleLogout()\n                        setIsMobileMenuOpen(false)\n                      }}\n                      className=\"flex items-center gap-3 text-lg font-bold text-destructive p-3 rounded-md hover:bg-destructive/10 transition-colors text-right w-full\"\n                    >\n                      تسجيل الخروج\n                    </button>\n                  </>\n                ) : (\n                  <Link\n                    href=\"/login\"\n                    onClick={() => setIsMobileMenuOpen(false)}\n                    className=\"flex items-center gap-3 text-lg font-bold text-muted-foreground hover:text-primary p-3 rounded-md hover:bg-accent transition-colors\"\n                  >\n                    <User className=\"h-5 w-5\" />\n                    تسجيل الدخول\n                  </Link>",
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\components\\layout\\header.tsx",
+  "toolAction": "Update Header mobile menu",
+  "toolSummary": "Update Header.tsx"
+}

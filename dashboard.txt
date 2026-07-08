@@ -1,0 +1,91 @@
+Created At: 2026-06-27T15:58:07Z
+Completed At: 2026-06-27T15:58:07Z
+File Path: `file:///C:/Users/%D8%A8%D9%83%D8%A7%D8%B1%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1/.gemini/antigravity-ide/scratch/arabic-ecommerce/src/app/dashboard/page.tsx`
+Total Lines: 239
+Total Bytes: 10252
+Showing lines 1 to 239
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: "use client"
+2: 
+3: import { motion } from "framer-motion"
+4: import { User as UserIcon, Package, Heart, Settings, LogOut, Edit2, Loader2, ShieldAlert } from "lucide-react"
+5: import { useState, useEffect } from "react"
+6: import Link from "next/link"
+7: import { useRouter } from "next/navigation"
+8: import { createClient } from "@/lib/supabase/client"
+9: import { signOut } from "@/lib/auth/actions"
+10: 
+11: export default function CustomerDashboardPage() {
+12:   const [activeTab, setActiveTab] = useState("profile")
+13:   const [user, setUser] = useState<any>(null)
+14:   const [profile, setProfile] = useState<any>(null)
+15:   const [orders, setOrders] = useState<any[]>([])
+16:   const [loading, setLoading] = useState(true)
+17:   const router = useRouter()
+18: 
+19:   useEffect(() => {
+20:     const fetchData = async () => {
+21:       const supabase = createClient()
+22:       const { data: { session } } = await supabase.auth.getSession()
+23:       
+24:       if (!session) {
+25:         router.push('/login')
+26:         return
+27:       }
+28: 
+29:       setUser(session.user)
+30: 
+31:       // Fetch profile
+32:       const { data: profileData } = await supabase
+33:         .from('profiles')
+34:         .select('*')
+35:         .eq('id', session.user.id)
+36:         .single()
+37:       
+38:       setProfile(profileData)
+39: 
+40:       // Fetch orders
+41:       const res = await fetch('/api/orders')
+42:       const json = await res.js
+<truncated 7919 bytes>
+ className="text-sm text-muted-foreground mb-1">
+201:                             تاريخ الطلب: {new Date(order.created_at).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}
+202:                           </p>
+203:                           <p className="text-sm text-muted-foreground">طريقة الدفع: {order.payment_method === 'cod' ? 'الدفع عند الاستلام' : 'فودافون كاش'}</p>
+204:                         </div>
+205:                         <div className="flex flex-col sm:items-end justify-between">
+206:                           <div className="font-black text-xl text-primary mb-4 sm:mb-0">{order.total} ج.م</div>
+207:                         </div>
+208:                       </div>
+209:                     ))
+210:                   )}
+211:                 </div>
+212:               </div>
+213:             )}
+214: 
+215:             {activeTab === "saved" && (
+216:               <div>
+217:                 <h2 className="text-xl font-bold mb-6 border-b pb-4">المنتجات المحفوظة</h2>
+218:                 <div className="text-center py-12 text-muted-foreground border border-dashed rounded-xl">
+219:                   قريباً.. يمكنك حفظ منتجاتك المفضلة هنا.
+220:                 </div>
+221:               </div>
+222:             )}
+223: 
+224:             {activeTab === "settings" && (
+225:               <div>
+226:                 <h2 className="text-xl font-bold mb-6 border-b pb-4">إعدادات الحساب</h2>
+227:                 <div className="text-center py-12 text-muted-foreground border border-dashed rounded-xl">
+228:                   إعدادات الحساب وتغيير كلمة المرور ستكون متاحة قريباً.
+229:                 </div>
+230:               </div>
+231:             )}
+232:           </motion.div>
+233:         </div>
+234: 
+235:       </div>
+236:     </div>
+237:   )
+238: }
+239: 
+The above content shows the entire, complete file contents of the requested file.

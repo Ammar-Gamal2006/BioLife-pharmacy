@@ -1,0 +1,96 @@
+Created At: 2026-06-27T07:47:55Z
+Completed At: 2026-06-27T07:47:55Z
+File Path: `file:///C:/Users/%D8%A8%D9%83%D8%A7%D8%B1%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1/.gemini/antigravity-ide/scratch/arabic-ecommerce/src/app/login/page.tsx`
+Total Lines: 143
+Total Bytes: 5685
+Showing lines 1 to 143
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: "use client"
+2: 
+3: import { motion } from "framer-motion"
+4: import Link from "next/link"
+5: import { Leaf, LogIn, Eye, EyeOff, Loader2 } from "lucide-react"
+6: import { useState } from "react"
+7: import { signIn } from "@/lib/auth/actions"
+8: import { useRouter } from "next/navigation"
+9: 
+10: export default function LoginPage() {
+11:   const [showPassword, setShowPassword] = useState(false)
+12:   const [error, setError] = useState<string | null>(null)
+13:   const [loading, setLoading] = useState(false)
+14:   const router = useRouter()
+15: 
+16:   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+17:     e.preventDefault()
+18:     setError(null)
+19:     setLoading(true)
+20: 
+21:     const formData = new FormData(e.currentTarget)
+22:     try {
+23:       const result = await signIn(formData)
+24:       if (result?.error) {
+25:         setError(result.error)
+26:         setLoading(false)
+27:       } else {
+28:         // Redirection is handled by the server action or we can force refresh
+29:         router.refresh()
+30:       }
+31:     } catch (err) {
+32:       setError("حدث خطأ غير متوقع")
+33:       setLoading(false)
+34:     }
+35:   }
+36: 
+37:   return (
+38:     <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-secondary/30">
+39:       <motion.div 
+40:         initial={{ opacity: 0, y: 20 }}
+41:         animate={{ opacity: 1, y: 0 }}
+42:         className="max-
+<truncated 2867 bytes>
+  <div className="flex items-center justify-between">
+100:             <div className="flex items-center">
+101:               <input
+102:                 id="remember-me"
+103:                 name="remember-me"
+104:                 type="checkbox"
+105:                 className="h-4 w-4 text-primary focus:ring-primary border-input rounded"
+106:               />
+107:               <label htmlFor="remember-me" className="mr-2 block text-sm text-muted-foreground">
+108:                 تذكرني
+109:               </label>
+110:             </div>
+111: 
+112:             <div className="text-sm">
+113:               <Link href="/forgot-password" className="font-medium text-primary hover:text-primary/80 transition-colors">
+114:                 نسيت كلمة المرور؟
+115:               </Link>
+116:             </div>
+117:           </div>
+118: 
+119:           <div>
+120:             <button
+121:               type="submit"
+122:               disabled={loading}
+123:               className="w-full h-12 bg-primary text-primary-foreground font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-primary/90 shadow-md transition-all hover:-translate-y-1 disabled:opacity-70 disabled:hover:translate-y-0"
+124:             >
+125:               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <LogIn className="w-5 h-5" />}
+126:               {loading ? "جاري تسجيل الدخول..." : "دخول"}
+127:             </button>
+128:           </div>
+129:         </form>
+130: 
+131:         <div className="text-center mt-6">
+132:           <p className="text-sm text-muted-foreground">
+133:             ليس لديك حساب؟{' '}
+134:             <Link href="/register" className="font-bold text-primary hover:text-primary/80 transition-colors">
+135:               إنشاء حساب جديد
+136:             </Link>
+137:           </p>
+138:         </div>
+139:       </motion.div>
+140:     </div>
+141:   )
+142: }
+143: 
+The above content shows the entire, complete file contents of the requested file.

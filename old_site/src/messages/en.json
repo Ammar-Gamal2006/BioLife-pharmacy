@@ -1,0 +1,63 @@
+{
+  "Header": {
+    "home": "Home",
+    "shop": "Shop",
+    "categories": "Categories",
+    "about": "About Us",
+    "contact": "Contact Us",
+    "myAccount": "My Account",
+    "login": "Login / Register",
+    "dashboard": "Dashboard",
+    "logout": "Logout"
+  },
+  "Hero": {
+    "badge": "100% Natural & Organic",
+    "title1": "Nature's Health",
+    "title2": "In Your Hands",
+    "description": "Discover our wide range of herbs, food supplements, and premium agricultural products to enhance your daily health and vitality.",
+    "shopNow": "Shop Now",
+    "explore": "Explore Products"
+  },
+  "Features": {
+    "shipping": {
+      "title": "Fast Shipping",
+      "desc": "To all governorates in Egypt"
+    },
+    "quality": {
+      "title": "Guaranteed Quality",
+      "desc": "100% genuine products"
+    },
+    "support": {
+      "title": "24/7 Support",
+      "desc": "Always here to help you"
+    },
+    "payment": {
+      "title": "Secure Payment",
+      "desc": "Cash on delivery available"
+    }
+  },
+  "Categories": {
+    "title": "Shop by Category",
+    "viewAll": "View all"
+  },
+  "Products": {
+    "featured": "Featured Products",
+    "addToCart": "Add to Cart",
+    "outOfStock": "Out of Stock",
+    "currency": "EGP",
+    "viewDetails": "View Details"
+  },
+  "Cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "total": "Total",
+    "checkout": "Checkout"
+  },
+  "Common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save"
+  }
+}

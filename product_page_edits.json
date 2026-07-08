@@ -1,0 +1,162 @@
+{
+  "AllowMultiple": false,
+  "Description": "Remove rating stars and review count from product page, keep only stock status",
+  "EndLine": 190,
+  "Instruction": "Remove the rating stars, score, review count and the divider, keep only the stock availability section",
+  "ReplacementContent": "            <div className=\"flex items-center gap-4 mb-6 pb-6 border-b\">\n              {product.stock > 0 ? (\n                <div className=\"text-sm text-green-600 dark:text-green-400 font-bold flex items-center gap-1\">\n                  <CheckCircle2 className=\"w-4 h-4\" />\n                  متوفر في المخزون\n                </div>\n              ) : (\n                <div className=\"text-sm text-destructive font-bold flex items-center gap-1\">\n                  نفذت الكمية\n                </div>\n              )}\n            </div>",
+  "StartLine": 167,
+  "TargetContent": "            <div className=\"flex items-center gap-4 mb-6 pb-6 border-b\">\n              <div className=\"flex items-center gap-1\">\n                <div className=\"flex text-amber-400\">\n                  {[...Array(5)].map((_, i) => (\n                    <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.average_rating || 0) ? 'fill-current' : 'text-muted'}`} />\n                  ))}\n                </div>\n                <span className=\"font-bold text-sm mr-1\">{product.average_rating || 0}</span>\n              </div>\n              <span className=\"text-sm text-muted-foreground\">\n                ({product.review_count || 0} تقييم)\n              </span>\n              <div className=\"h-4 w-px bg-border mx-2\"></div>\n              {product.stock > 0 ? (\n                <div className=\"text-sm text-green-600 dark:text-green-400 font-bold flex items-center gap-1\">\n                  <CheckCircle2 className=\"w-4 h-4\" />\n                  متوفر في المخزون\n                </div>\n              ) : (\n                <div className=\"text-sm text-destructive font-bold flex items-center gap-1\">\n                  نفذت الكمية\n                </div>\n              )}\n            </div>",
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\app\\product\\[id]\\page.tsx",
+  "toolAction": "Removing rating section",
+  "toolSummary": "Remove ratings"
+}
+{
+  "AllowMultiple": false,
+  "Description": "Remove rating stars from product cards in featured products",
+  "EndLine": 125,
+  "Instruction": "Remove the rating stars and review count div from featured products cards",
+  "ReplacementContent": "\n",
+  "StartLine": 116,
+  "TargetContent": "                  \n                  <div className=\"flex items-center gap-1 mb-4\">\n                    <div className=\"flex text-amber-400\">\n                      {[...Array(5)].map((_, i) => (\n                        <Star key={i} className={`w-3.5 h-3.5 ${i < Math.floor(product.average_rating || 0) ? 'fill-current' : 'text-muted'}`} />\n                      ))}\n                    </div>\n                    <span className=\"text-xs text-muted-foreground\">({product.review_count || 0})</span>\n                  </div>\n",
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\components\\home\\featured-products.tsx",
+  "toolAction": "Removing rating from cards",
+  "toolSummary": "Remove ratings from cards"
+}
+{
+  "Description": "Add heart/favorite button to featured products cards on homepage",
+  "Instruction": "1. Add Heart to imports. 2. Add heart button to the product image area.",
+  "ReplacementChunks": [
+    {
+      "AllowMultiple": false,
+      "EndLine": 5,
+      "ReplacementContent": "import { Heart, ShoppingCart, Loader2 } from \"lucide-react\"",
+      "StartLine": 5,
+      "TargetContent": "import { Star, ShoppingCart, Loader2 } from \"lucide-react\""
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 106,
+      "ReplacementContent": "                <div className=\"relative aspect-square overflow-hidden bg-muted\">\n                  {product.is_new && (\n                    <div className=\"absolute top-3 right-3 z-10 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full\">\n                      جديد\n                    </div>\n                  )}\n                  {product.old_price && (\n                    <div className=\"absolute top-3 right-3 z-10 bg-destructive text-destructive-foreground text-xs font-bold px-3 py-1 rounded-full\">\n                      تخفيض\n                    </div>\n                  )}\n\n                  <button\n                    onClick={(e) => { e.preventDefault(); const btn = e.currentTarget; btn.classList.toggle('text-red-500'); btn.classList.toggle('text-muted-foreground'); const icon = btn.querySelector('svg'); if (icon) icon.classList.toggle('fill-current'); }}\n                    className=\"absolute top-3 left-3 z-10 w-9 h-9 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center text-muted-foreground hover:text-red-500 transition-colors shadow-sm\"\n                  >\n                    <Heart className=\"w-4 h-4\" />\n                  </button>\n\n                  <div \n                    className=\"absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110\"\n                    style={{ backgroundImage: `url(${product.images?.[0] || 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=400'})` }}\n                  />\n                </div>",
+      "StartLine": 91,
+      "TargetContent": "                <div className=\"relative aspect-square overflow-hidden bg-muted\">\n                  {product.is_new && (\n                    <div className=\"absolute top-3 right-3 z-10 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full\">\n                      جديد\n                    </div>\n                  )}\n                  {product.old_price && (\n                    <div className=\"absolute top-3 right-3 z-10 bg-destructive text-destructive-foreground text-xs font-bold px-3 py-1 rounded-full\">\n                      تخفيض\n                    </div>\n                  )}\n\n                  <div \n                    className=\"absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110\"\n                    style={{ backgroundImage: `url(${product.images?.[0] || 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=400'})` }}\n                  />\n                </div>"
+    }
+  ],
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\components\\home\\featured-products.tsx",
+  "toolAction": "Updating featured products",
+  "toolSummary": "Add heart to featured"
+}
+{
+  "Description": "Update featured products component to use wishlist context for the heart button",
+  "Instruction": "Import useWishlist, extract toggleWishlist and isInWishlist. Update the heart button onClick and classNames to use the context state instead of manual DOM manipulation.",
+  "ReplacementChunks": [
+    {
+      "AllowMultiple": false,
+      "EndLine": 6,
+      "ReplacementContent": "import { useState, useEffect } from \"react\"\nimport { useCart } from \"@/context/cart-context\"\nimport { useWishlist } from \"@/context/wishlist-context\"",
+      "StartLine": 4,
+      "TargetContent": "import { useState, useEffect } from \"react\"\nimport { useCart } from \"@/context/cart-context\""
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 14,
+      "ReplacementContent": "export function FeaturedProducts() {\n  const [products, setProducts] = useState<any[]>([])\n  const [loading, setLoading] = useState(true)\n  const { addToCart } = useCart()\n  const { toggleWishlist, isInWishlist } = useWishlist()",
+      "StartLine": 11,
+      "TargetContent": "export function FeaturedProducts() {\n  const [products, setProducts] = useState<any[]>([])\n  const [loading, setLoading] = useState(true)\n  const { addToCart } = useCart()"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 106,
+      "ReplacementContent": "                  <button\n                    onClick={(e) => { \n                      e.preventDefault(); \n                      toggleWishlist({ \n                        id: product.id, \n                        name: product.name, \n                        price: product.price, \n                        image: product.images?.[0] || '', \n                        old_price: product.old_price, \n                        category: product.category?.name \n                      }); \n                    }}\n                    className={`absolute top-3 left-3 z-10 w-9 h-9 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center transition-colors shadow-sm ${isInWishlist(product.id) ? 'text-red-500' : 'text-muted-foreground hover:text-red-500'}`}\n                  >\n                    <Heart className={`w-4 h-4 ${isInWishlist(product.id) ? 'fill-current' : ''}`} />\n                  </button>",
+      "StartLine": 100,
+      "TargetContent": "                  <button\n                    onClick={(e) => { e.preventDefault(); const btn = e.currentTarget; btn.classList.toggle('text-red-500'); btn.classList.toggle('text-muted-foreground'); const icon = btn.querySelector('svg'); if (icon) icon.classList.toggle('fill-current'); }}\n                    className=\"absolute top-3 left-3 z-10 w-9 h-9 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center text-muted-foreground hover:text-red-500 transition-colors shadow-sm\"\n                  >\n                    <Heart className=\"w-4 h-4\" />\n                  </button>"
+    }
+  ],
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\components\\home\\featured-products.tsx",
+  "toolAction": "Updating featured products heart",
+  "toolSummary": "Update featured heart button"
+}
+{
+  "AllowMultiple": true,
+  "Description": "Fix ZodError property access in products[id] API route",
+  "EndLine": 69,
+  "Instruction": "Change result.error.errors to result.error.issues",
+  "ReplacementContent": "        { success: false, error: result.error.issues[0].message },",
+  "StartLine": 69,
+  "TargetContent": "        { success: false, error: result.error.errors[0].message },",
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\app\\api\\products\\[id]\\route.ts",
+  "toolAction": "Fixing Zod errors in products[id]",
+  "toolSummary": "Fix Zod products[id]"
+}
+{
+  "AllowMultiple": true,
+  "Description": "Fix ZodError property access in products API route",
+  "EndLine": 132,
+  "Instruction": "Change result.error.errors to result.error.issues",
+  "ReplacementContent": "        { success: false, error: result.error.issues[0].message },",
+  "StartLine": 132,
+  "TargetContent": "        { success: false, error: result.error.errors[0].message },",
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\app\\api\\products\\route.ts",
+  "toolAction": "Fixing Zod errors in products",
+  "toolSummary": "Fix Zod products"
+}
+{
+  "AllowMultiple": false,
+  "Description": "Fix null assignment to old_price in WishlistItem in featured products",
+  "EndLine": 108,
+  "Instruction": "Change old_price assignment to coalesce null to undefined",
+  "ReplacementContent": "                        old_price: product.old_price || undefined, \n                        category: product.category?.name \n                      });",
+  "StartLine": 106,
+  "TargetContent": "                        old_price: product.old_price, \n                        category: product.category?.name \n                      });",
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\components\\home\\featured-products.tsx",
+  "toolAction": "Fixing old_price type error in featured products",
+  "toolSummary": "Fix old_price null"
+}
+{
+  "AllowMultiple": false,
+  "Description": "Translate ProductDetailsPage",
+  "EndLine": 27,
+  "Instruction": "Add English fields to Product interface and import useTranslations, useLocale",
+  "ReplacementContent": "  average_rating?: number\n  review_count?: number\n  name_en?: string\n  description_en?: string\n  ingredients_en?: string\n  usage_instructions_en?: string\n  benefits_en?: string[]\n}\n\nimport { useTranslations, useLocale } from \"next-intl\"",
+  "StartLine": 25,
+  "TargetContent": "  average_rating?: number\n  review_count?: number\n}",
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\app\\[locale]\\product\\[id]\\page.tsx",
+  "toolAction": "Updating Product interface",
+  "toolSummary": "Update Product interface"
+}
+{
+  "Description": "Translate ProductDetailsPage UI",
+  "Instruction": "Update UI strings to use translation and product english fields",
+  "ReplacementChunks": [
+    {
+      "AllowMultiple": false,
+      "EndLine": 48,
+      "ReplacementContent": "  const { addToCart } = useCart()\n  const router = useRouter()\n  const t = useTranslations(\"Products\")\n  const locale = useLocale()\n\n  useEffect(() => {\n    async function fetchProduct() {\n      try {\n        const res = await fetch(`/api/products/${unwrappedParams.id}`)\n        const json = await res.json()\n        if (json.success) {\n          setProduct(json.data)\n        } else {\n          setError(json.error || t(\"notFound\"))\n        }\n      } catch (err) {\n        setError(t(\"notFound\"))\n      } finally {",
+      "StartLine": 38,
+      "TargetContent": "  const { addToCart } = useCart()\n  const router = useRouter()\n\n  useEffect(() => {\n    async function fetchProduct() {\n      try {\n        const res = await fetch(`/api/products/${unwrappedParams.id}`)\n        const json = await res.json()\n        if (json.success) {\n          setProduct(json.data)\n        } else {\n          setError(json.error || \"لم يتم العثور على المنتج\")\n        }\n      } catch (err) {\n        setError(\"حدث خطأ غير متوقع\")\n      } finally {"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 141,
+      "ReplacementContent": "              <div className=\"flex items-center gap-4 text-sm\">\n                {product.stock > 0 ? (\n                  <span className=\"flex items-center gap-1 text-green-600 bg-green-50 px-2 py-1 rounded-md\">\n                    <CheckCircle2 className=\"w-4 h-4\" />\n                    {t(\"inStock\")}\n                  </span>\n                ) : (\n                  <span className=\"text-red-500 bg-red-50 px-2 py-1 rounded-md\">\n                    {t(\"outOfStock\")}\n                  </span>\n                )}\n              </div>\n\n              <h1 className=\"text-3xl md:text-4xl font-black text-foreground\">\n                {locale === 'en' && product.name_en ? product.name_en : product.name}\n              </h1>",
+      "StartLine": 131,
+      "TargetContent": "              <div className=\"flex items-center gap-4 text-sm\">\n                {product.stock > 0 ? (\n                  <span className=\"flex items-center gap-1 text-green-600 bg-green-50 px-2 py-1 rounded-md\">\n                    <CheckCircle2 className=\"w-4 h-4\" />\n                    متوفر في المخزون\n                  </span>\n                ) : (\n                  <span className=\"text-red-500 bg-red-50 px-2 py-1 rounded-md\">نفذت الكمية</span>\n                )}\n              </div>\n\n              <h1 className=\"text-3xl md:text-4xl font-black text-foreground\">{product.name}</h1>"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 149,
+      "ReplacementContent": "              <div className=\"flex items-baseline gap-2\">\n                <span className=\"text-4xl font-black text-primary\">{product.price}</span>\n                <span className=\"text-lg font-bold text-muted-foreground\">{t(\"currency\")}</span>\n                {product.old_price && (\n                  <span className=\"text-lg text-muted-foreground line-through mr-4\">\n                    {product.old_price} {t(\"currency\")}\n                  </span>\n                )}\n              </div>",
+      "StartLine": 143,
+      "TargetContent": "              <div className=\"flex items-baseline gap-2\">\n                <span className=\"text-4xl font-black text-primary\">{product.price}</span>\n                <span className=\"text-lg font-bold text-muted-foreground\">ج.م</span>\n                {product.old_price && (\n                  <span className=\"text-lg text-muted-foreground line-through mr-4\">\n                    {product.old_price} ج.م\n                  </span>\n                )}\n              </div>"
+    },
+    {
+      "AllowMultiple": false,
+      "EndLine": 216,
+      "ReplacementContent": "              <div className=\"flex gap-4\">\n                <div className=\"flex items-center border rounded-lg p-1 bg-background\">\n                  <button\n                    onClick={() => setQuantity(Math.max(1, quantity - 1))}\n                    className=\"w-10 h-10 flex items-center justify-center text-lg hover:bg-accent rounded-md transition-colors\"\n                  >\n                    -\n                  </button>\n                  <span className=\"w-12 text-center font-bold\">{quantity}</span>\n                  <button\n                    onClick={() => setQuantity(Math.max(1, Math.min(product.stock, quantity + 1)))}\n                    className=\"w-10 h-10 flex items-center justify-center text-lg hover:bg-accent rounded-md transition-colors\"\n                  >\n                    +\n                  </button>\n                </div>\n                <button\n                  onClick={handleAddToCart}\n                  disabled={product.stock === 0}\n                  className=\"flex-1 bg-primary text-primary-foreground font-bold text-lg rounded-lg flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed\"\n                >\n                  <ShoppingCart className=\"w-5 h-5\" />\n                  {product.stock === 0 ? t(\"outOfStock\") : t(\"addToCart\")}\n                </button>\n              </div>\n\n              {/* Share */}\n              <div className=\"pt-6 flex items-center gap-4\">\n                <button \n                  onClick={handleShare}\n                  className=\"flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-medium\"\n                >\n                  <Share2 className=\"w-5 h-5\" />\n                  {t(\"share\")}\n                </button>\n              </div>\n            </div>\n\n            {/* Product Details Sections */}\n            <div className=\"mt-12 space-y-8\">\n              {/* Description */}\n              <section>\n                <h2 className=\"text-xl font-bold flex items-center gap-2 mb-4\">\n                  <Info className=\"w-5 h-5 text-primary\" />\n                  {t(\"description\")}\n                </h2>\n                <div className=\"prose prose-sm max-w-none text-muted-foreground leading-relaxed whitespace-pre-wrap\">\n                  {locale === 'en' && product.description_en ? product.description_en : product.description}\n                </div>\n              </section>\n\n              {/* Benefits */}\n              {product.benefits && product.benefits.length > 0 && (\n                <section>\n                  <h2 className=\"text-xl font-bold flex items-center gap-2 mb-4\">\n                    <Star className=\"w-5 h-5 text-primary\" />\n                    {t(\"benefits\")}\n                  </h2>\n                  <ul className=\"grid sm:grid-cols-2 gap-3\">\n                    {(locale === 'en' && product.benefits_en && product.benefits_en.length > 0 ? product.benefits_en : product.benefits).map((benefit, index) => (\n                      <li key={index} className=\"flex items-start gap-2 text-muted-foreground\">\n                        <CheckCircle2 className=\"w-5 h-5 text-primary shrink-0 mt-0.5\" />\n                        <span>{benefit}</span>\n                      </li>\n                    ))}\n                  </ul>\n                </section>\n              )}\n\n              {/* Usage Instructions */}\n              {product.usage_instructions && (\n                <section>\n                  <h2 className=\"text-xl font-bold flex items-center gap-2 mb-4\">\n                    <RotateCcw className=\"w-5 h-5 text-primary\" />\n                    {t(\"usage\")}\n                  </h2>\n                  <div className=\"bg-accent/50 p-4 rounded-xl text-muted-foreground whitespace-pre-wrap\">\n                    {locale === 'en' && product.usage_instructions_en ? product.usage_instructions_en : product.usage_instructions}\n                  </div>\n                </section>\n              )}\n\n              {/* Ingredients */}\n              {product.ingredients && (\n                <section>\n                  <h2 className=\"text-xl font-bold flex items-center gap-2 mb-4\">\n                    <ShieldCheck className=\"w-5 h-5 text-primary\" />\n                    {t(\"ingredients\")}\n                  </h2>\n                  <div className=\"bg-accent/50 p-4 rounded-xl text-muted-foreground whitespace-pre-wrap\">\n                    {locale === 'en' && product.ingredients_en ? product.ingredients_en : product.ingredients}\n                  </div>\n                </section>\n              )}\n            </div>",
+      "StartLine": 151,
+      "TargetContent": "              <div className=\"flex gap-4\">\n                <div className=\"flex items-center border rounded-lg p-1 bg-background\">\n                  <button\n                    onClick={() => setQuantity(Math.max(1, quantity - 1))}\n                    className=\"w-10 h-10 flex items-center justify-center text-lg hover:bg-accent rounded-md transition-colors\"\n                  >\n                    -\n                  </button>\n                  <span className=\"w-12 text-center font-bold\">{quantity}</span>\n                  <button\n                    onClick={() => setQuantity(Math.max(1, Math.min(product.stock, quantity + 1)))}\n                    className=\"w-10 h-10 flex items-center justify-center text-lg hover:bg-accent rounded-md transition-colors\"\n                  >\n                    +\n                  </button>\n                </div>\n                <button\n                  onClick={handleAddToCart}\n                  disabled={product.stock === 0}\n                  className=\"flex-1 bg-primary text-primary-foreground font-bold text-lg rounded-lg flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed\"\n                >\n                  <ShoppingCart className=\"w-5 h-5\" />\n                  {product.stock === 0 ? \"نفذت الكمية\" : \"أضف للسلة\"}\n                </button>\n              </div>\n\n              {/* Share */}\n              <div className=\"pt-6 flex items-center gap-4\">\n                <button \n                  onClick={handleShare}\n                  className=\"flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-medium\"\n                >\n                  <Share2 className=\"w-5 h-5\" />\n                  مشاركة\n                </button>\n              </div>\n            </div>\n\n            {/* Product Details Sections */}\n            <div className=\"mt-12 space-y-8\">\n              {/* Description */}\n              <section>\n                <h2 className=\"text-xl font-bold flex items-center gap-2 mb-4\">\n                  <Info className=\"w-5 h-5 text-primary\" />\n                  الوصف:\n                </h2>\n                <div className=\"prose prose-sm max-w-none text-muted-foreground leading-relaxed whitespace-pre-wrap\">\n                  {product.description}\n                </div>\n              </section>\n\n              {/* Benefits */}\n              {product.benefits && product.benefits.length > 0 && (\n                <section>\n                  <h2 className=\"text-xl font-bold flex items-center gap-2 mb-4\">\n                    <Star className=\"w-5 h-5 text-primary\" />\n                    الفوائد:\n                  </h2>\n                  <ul className=\"grid sm:grid-cols-2 gap-3\">\n                    {product.benefits.map((benefit, index) => (\n                      <li key={index} className=\"flex items-start gap-2 text-muted-foreground\">\n                        <CheckCircle2 className=\"w-5 h-5 text-primary shrink-0 mt-0.5\" />\n                        <span>{benefit}</span>\n                      </li>\n                    ))}\n                  </ul>\n                </section>\n              )}\n\n              {/* Usage Instructions */}\n              {product.usage_instructions && (\n                <section>\n                  <h2 className=\"text-xl font-bold flex items-center gap-2 mb-4\">\n                    <RotateCcw className=\"w-5 h-5 text-primary\" />\n                    طريقة الاستخدام:\n                  </h2>\n                  <div className=\"bg-accent/50 p-4 rounded-xl text-muted-foreground whitespace-pre-wrap\">\n                    {product.usage_instructions}\n                  </div>\n                </section>\n              )}\n\n              {/* Ingredients */}\n              {product.ingredients && (\n                <section>\n                  <h2 className=\"text-xl font-bold flex items-center gap-2 mb-4\">\n                    <ShieldCheck className=\"w-5 h-5 text-primary\" />\n                    المكونات:\n                  </h2>\n                  <div className=\"bg-accent/50 p-4 rounded-xl text-muted-foreground whitespace-pre-wrap\">\n                    {product.ingredients}\n                  </div>\n                </section>\n              )}\n            </div>"
+    }
+  ],
+  "TargetFile": "C:\\Users\\بكارلصيانة الكمبيوتر\\.gemini\\antigravity-ide\\scratch\\arabic-ecommerce\\src\\app\\[locale]\\product\\[id]\\page.tsx",
+  "toolAction": "Update ProductDetailsPage strings",
+  "toolSummary": "Update ProductDetailsPage"
+}
