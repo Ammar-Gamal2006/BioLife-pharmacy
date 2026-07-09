@@ -28,8 +28,7 @@ export default function RootLayout({
       <body className={`${tajawal.variable} font-sans antialiased min-h-screen flex flex-col`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
           disableTransitionOnChange
         >
           <CartProvider>

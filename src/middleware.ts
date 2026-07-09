@@ -1,8 +1,16 @@
-import { type NextRequest } from 'next/server'
+import { NextResponse, type NextRequest } from 'next/server'
 import { updateSession } from '@/lib/supabase/middleware'
 
 export async function middleware(request: NextRequest) {
-  return await updateSession(request)
+  try {
+    return await updateSession(request)
+  } catch (error: any) {
+    // Return a visible error response instead of throwing a 500
+    return new NextResponse(
+      `Middleware Error: ${error.message || 'Unknown error'}. Check Vercel Environment Variables.`,
+      { status: 500 }
+    )
+  }
 }
 
 export const config = {
