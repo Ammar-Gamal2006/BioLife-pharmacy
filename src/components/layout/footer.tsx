@@ -16,7 +16,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              متجرك الموثوق للأعشاب والأدوية والمكملات والمنتجات الزراعية
+              متجرك الموثوق للأعشاب والأدوية ومستحضرات التجميل والمنتجات الزراعية
             </p>
 
           </div>

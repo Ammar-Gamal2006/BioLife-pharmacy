@@ -16,7 +16,7 @@ export function HeroSection() {
             className="max-w-2xl"
           >
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-foreground leading-[1.2] mb-6">
-              متجرك الموثوق للأعشاب والأدوية والمكملات والمنتجات الزراعية
+              متجرك الموثوق للأعشاب والأدوية ومستحضرات التجميل والمنتجات الزراعية
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
               نوفر منتجات عالية الجودة في مكان واحد مع خدمة موثوقة وسريعة. نعتني بصحتك، وبيئتك، وكل ما يهمك.

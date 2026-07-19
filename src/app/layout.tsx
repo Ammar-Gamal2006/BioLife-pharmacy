@@ -15,7 +15,7 @@ const tajawal = Tajawal({
 
 export const metadata: Metadata = {
   title: "متجرك الموثوق | BioLife",
-  description: "متجرك الموثوق للأعشاب والأدوية والمكملات والمنتجات الزراعية",
+  description: "متجرك الموثوق للأعشاب والأدوية ومستحضرات التجميل والمنتجات الزراعية",
 };
 
 export default function RootLayout({
